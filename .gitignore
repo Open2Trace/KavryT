@@ -1,0 +1,17 @@
+# Gradle et Android Studio
+.gradle/
+build/
+local.properties
+.idea/
+*.iml
+captures/
+.externalNativeBuild/
+.cxx/
+.DS_Store
+
+# Produits de build et secrets : ne jamais les versionner
+*.apk
+*.aab
+*.keystore
+*.jks
+keystore.properties

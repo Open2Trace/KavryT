@@ -1,0 +1,64 @@
+# Intégration continue de KAVRYT.
+#
+# ÉTAT : premier passage le 2026-12-06, arrêté par « Permission denied » sur gradlew ; correctif ajouté
+# (étape « Rendre gradlew exécutable »), pas encore revérifié. Voir docs/STATUS.md.
+#
+# Points à vérifier tant que le build n'a pas réussi une fois :
+#   - le téléchargement automatique de la plateforme Android 37 par le plugin Android Gradle
+#     (il suppose que les licences du SDK sont acceptées, voir l'étape dédiée) ;
+#   - la synchronisation et la compilation Gradle elles-mêmes, jamais vues réussir.
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - name: Récupérer le code
+        uses: actions/checkout@v6
+
+      - name: Installer le JDK 17
+        uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: '17'
+          cache: gradle
+
+      - name: Accepter les licences du SDK Android
+        run: yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses > /dev/null || true
+
+      # Le droit d'exécution de gradlew se perd quand le projet passe par Windows ou par l'envoi
+      # de fichiers dans le navigateur (premier passage : « Permission denied », code 126).
+      - name: Rendre gradlew exécutable
+        run: chmod +x gradlew
+
+      - name: Construire l'APK de test et lancer les tests
+        run: ./gradlew assembleDebug test --stacktrace
+
+      - name: Conserver l'APK de test
+        uses: actions/upload-artifact@v7
+        with:
+          name: kavryt-debug-apk
+          path: app/build/outputs/apk/debug/app-debug.apk
+          if-no-files-found: error
+
+      - name: Conserver les rapports de tests en cas d'échec
+        if: failure()
+        uses: actions/upload-artifact@v7
+        with:
+          name: rapports-de-tests
+          path: "**/build/reports/tests/"
+          if-no-files-found: ignore

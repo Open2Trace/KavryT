@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <!-- M0 : aucune permission. Le réseau arrive avec le catalogue (étapes M5 et M8). -->
+
+    <application
+        android:name=".KavrytApplication"
+        android:allowBackup="false"
+        android:icon="@mipmap/ic_launcher"
+        android:roundIcon="@mipmap/ic_launcher_round"
+        android:label="@string/app_name"
+        android:supportsRtl="true"
+        android:theme="@style/Theme.Kavryt">
+
+        <!--
+            M0 : l'activité porte encore le filtre LAUNCHER pour que l'application s'installe et s'ouvre.
+            À l'étape M2, elle devient non exportée et les 10 activity-alias prennent le relais
+            (dossier de conception, section 5).
+        -->
+        <activity
+            android:name=".MainActivity"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+    </application>
+
+</manifest>

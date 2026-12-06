@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!--
+        Thème système de l'activité : fond noir profond dès la première image, pour éviter
+        un éclair blanc au lancement. L'interface elle-même est en Compose (Material 3).
+    -->
+    <style name="Theme.Kavryt" parent="android:Theme.Material.NoActionBar">
+        <item name="android:windowBackground">@color/kavryt_bg</item>
+        <item name="android:colorBackground">@color/kavryt_bg</item>
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@android:color/transparent</item>
+    </style>
+</resources>

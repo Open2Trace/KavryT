@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name" translatable="false">KAVRYT</string>
+    <string name="edition_christmas" translatable="false">Christmas Edition</string>
+
+    <string name="m0_title">Foundations are in place</string>
+    <string name="m0_body">This build is the M0 skeleton: 25 modules and one installable app. The real screens start with M1, the design system.</string>
+    <string name="m0_version">Version %1$s</string>
+</resources>

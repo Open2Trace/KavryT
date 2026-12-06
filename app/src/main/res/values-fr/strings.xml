@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="m0_title">Les fondations sont posées</string>
+    <string name="m0_body">Cette version est le squelette M0 : 25 modules et une application installable. Les vrais écrans commencent avec M1, le design system.</string>
+    <string name="m0_version">Version %1$s</string>
+</resources>

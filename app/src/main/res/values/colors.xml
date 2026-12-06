@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Jetons sombres du dossier de conception, section 6.2. -->
+    <color name="kavryt_bg">#FF07080C</color>
+    <color name="kavryt_surface">#FF0E1017</color>
+    <color name="kavryt_text">#FFF4F7FF</color>
+    <color name="kavryt_red">#FFD7263D</color>
+    <color name="kavryt_fir">#FF14694B</color>
+    <color name="kavryt_ice">#FF8FD8FF</color>
+</resources>

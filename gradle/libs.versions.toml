@@ -1,0 +1,34 @@
+# Catalogue de versions de KAVRYT, figé à l'étape M0 (dossier de conception, section 7).
+# Une seule source pour toutes les versions : les modules y font référence avec libs.*.
+# Vérifié le 2026-12-05 sur les pages officielles Android, Kotlin et Gradle (voir docs/STATUS.md).
+
+[versions]
+# Outils de build
+agp = "9.5.3"            # Android Gradle plugin : Gradle 9.6.0 minimum, JDK 17, API 37 maximum
+kotlin = "2.4.21"        # Kotlin intégré à AGP 9 + plugin de compilation Compose (même numéro)
+
+# Android
+compileSdk = "37"        # Compose 1.12 exige compileSdk 37
+minSdk = "26"            # Android 8.0 : icônes adaptatives sans repli bitmap (dossier, décision 2)
+targetSdk = "37"
+
+# Bibliothèques
+composeBom = "2026.11.01"
+activityCompose = "1.13.0"
+junit = "4.13.2"
+
+[libraries]
+androidx-activity-compose = { group = "androidx.activity", name = "activity-compose", version.ref = "activityCompose" }
+androidx-compose-bom = { group = "androidx.compose", name = "compose-bom", version.ref = "composeBom" }
+androidx-compose-ui = { group = "androidx.compose.ui", name = "ui" }
+androidx-compose-ui-tooling = { group = "androidx.compose.ui", name = "ui-tooling" }
+androidx-compose-ui-tooling-preview = { group = "androidx.compose.ui", name = "ui-tooling-preview" }
+androidx-compose-foundation = { group = "androidx.compose.foundation", name = "foundation" }
+androidx-compose-material3 = { group = "androidx.compose.material3", name = "material3" }
+junit = { group = "junit", name = "junit", version.ref = "junit" }
+
+[plugins]
+android-application = { id = "com.android.application", version.ref = "agp" }
+android-library = { id = "com.android.library", version.ref = "agp" }
+kotlin-jvm = { id = "org.jetbrains.kotlin.jvm", version.ref = "kotlin" }
+kotlin-compose = { id = "org.jetbrains.kotlin.plugin.compose", version.ref = "kotlin" }
